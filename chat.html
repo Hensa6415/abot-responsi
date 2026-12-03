@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>abot - Layanan Pesan</title>
+  <style>
+    :root {
+      --bg-page: #f2f2f2;
+      --bg-surface: #ffffff;
+      --bg-header: #fafafa;
+      --bg-input: #ffffff;
+      --bg-msg-bot: #f0f0f0;
+      --bg-msg-user: #0d6efd;
+      --bg-error: #f8d7da;
+      --text-main: #222222;
+      --text-muted: #666666;
+      --text-msg-user: #ffffff;
+      --text-error: #842029;
+      --border-color: #d9d9d9;
+      --btn-bg: #ffffff;
+      --btn-hover: #eaeaea;
+      --primary: #0d6efd;
+      --primary-hover: #0b5ed7;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #121212;
+      --bg-surface: #1c1c1c;
+      --bg-header: #222222;
+      --bg-input: #141414;
+      --bg-msg-bot: #2a2a2a;
+      --bg-msg-user: #2563eb;
+      --bg-error: #3b1c20;
+      --text-main: #e6e6e6;
+      --text-muted: #9e9e9e;
+      --text-msg-user: #ffffff;
+      --text-error: #f5c2c7;
+      --border-color: #333333;
+      --btn-bg: #2a2a2a;
+      --btn-hover: #363636;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 12px;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 720px;
+      height: calc(100vh - 48px);
+      min-height: 460px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 12px 16px;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      padding: 6px 12px;
+      font-size: 13px;
+      color: var(--text-main);
+      background-color: var(--btn-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--btn-hover);
+    }
+
+    .chat-area {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 80%;
+    }
+
+    .message-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .message-row.bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .message-row.error {
+      align-self: center;
+      align-items: center;
+      max-width: 90%;
+    }
+
+    .bubble {
+      padding: 9px 13px;
+      border-radius: 6px;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .message-row.bot .bubble {
+      background-color: var(--bg-msg-bot);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .message-row.user .bubble {
+      background-color: var(--bg-msg-user);
+      color: var(--text-msg-user);
+    }
+
+    .message-row.error .bubble {
+      background-color: var(--bg-error);
+      color: var(--text-error);
+      font-size: 13px;
+    }
+
+    /* Daftar tombol otomatis di dalam pesan bot */
+    .auto-menu {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .auto-menu-btn {
+      text-align: left;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .auto-menu-btn:hover {
+      background-color: var(--btn-hover);
+      border-color: var(--primary);
+    }
+
+    .meta {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Panel Pesan Cepat di atas input */
+    .quick-panel {
+      background-color: var(--bg-header);
+      border-top: 1px solid var(--border-color);
+      padding: 8px 16px;
+    }
+
+    .quick-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .quick-panel-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .quick-toggle-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .quick-toggle-btn:hover {
+      text-decoration: underline;
+    }
+
+    .quick-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-list.hidden {
+      display: none;
+    }
+
+    .quick-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      background-color: var(--btn-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .quick-btn:hover {
+      background-color: var(--btn-hover);
+      border-color: var(--primary);
+    }
+
+    .quick-btn:disabled,
+    .auto-menu-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      background-color: var(--bg-header);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .composer input {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 14px;
+      color: var(--text-main);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .composer input:focus {
+      border-color: var(--primary);
+    }
+
+    .composer button {
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffffff;
+      background-color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .composer button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .composer button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+      }
+      .wrapper {
+        height: 100vh;
+        border: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <h1 class="header-title">Abot Chat Client</h1>
+      <div class="header-actions">
+        <button type="button" class="btn-secondary" id="clearBtn">Bersihkan</button>
+        <button type="button" class="btn-secondary" id="themeBtn">Mode Gelap</button>
+      </div>
+    </header>
+
+    <main class="chat-area" id="chatArea"></main>
+
+    <section class="quick-panel">
+      <div class="quick-panel-header">
+        <span class="quick-panel-label">Pesan Otomatis</span>
+        <button type="button" class="quick-toggle-btn" id="toggleQuickBtn">Sembunyikan</button>
+      </div>
+      <div class="quick-list" id="quickList"></div>
+    </section>
+
+    <form class="composer" id="chatForm">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Ketik pesan di sini..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="sendBtn">Kirim</button>
+    </form>
+  </div>
+
+  <script>
+    const API_URL = "index.php";
+    const API_KEY = "qna-st407";
+    const THEME_STORAGE_KEY = "abot_theme";
+
+    // Daftar pesan otomatis yang muncul di menu pembuka
+    const WELCOME_OPTIONS = [
+      { label: "Kamu bisa apa?", text: "kamu bisa apa" },
+      { label: "Apa itu vibe coding?", text: "apa itu vibe coding" },
+      { label: "Cara memulai vibe coding", text: "gimana cara vibe coding" },
+      { label: "Rekomendasi tool untuk vibe coding", text: "rekomendasi tool untuk vibe coding" }
+    ];
+
+    // Daftar tombol pesan cepat di atas kolom input
+    const QUICK_MESSAGES = [
+      { label: "Halo", text: "halo" },
+      { label: "Apa kabar", text: "apa kabar" },
+      { label: "Tools vibe coding", text: "tools untuk vibe coding apa aja" },
+      { label: "Cursor vs Copilot", text: "cursor atau copilot lebih bagus" },
+      { label: "Tips fokus ngoding", text: "tips fokus saat ngoding" },
+      { label: "Cara bikin prompt bagus", text: "cara bikin prompt coding yang bagus" },
+      { label: "Terima kasih", text: "terima kasih" }
+    ];
+
+    const htmlEl = document.documentElement;
+    const chatArea = document.getElementById("chatArea");
+    const chatForm = document.getElementById("chatForm");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const quickList = document.getElementById("quickList");
+    const toggleQuickBtn = document.getElementById("toggleQuickBtn");
+
+    let isSending = false;
+
+    // Pengaturan Tema Terang / Gelap
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "Mode Terang" : "Mode Gelap";
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
+
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light";
+    applyTheme(savedTheme);
+
+    themeBtn.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Tampilkan / Sembunyikan Panel Pesan Otomatis
+    toggleQuickBtn.addEventListener("click", () => {
+      const isHidden = quickList.classList.toggle("hidden");
+      toggleQuickBtn.textContent = isHidden ? "Tampilkan" : "Sembunyikan";
+    });
+
+    function getCurrentTime() {
+      const now = new Date();
+      return now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function setControlsDisabled(disabled) {
+      isSending = disabled;
+      userInput.disabled = disabled;
+      sendBtn.disabled = disabled;
+      document.querySelectorAll(".quick-btn, .auto-menu-btn").forEach((btn) => {
+        btn.disabled = disabled;
+      });
+    }
+
+    function addMessage(text, sender, options = []) {
+      const row = document.createElement("div");
+      row.className = `message-row ${sender}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+
+      if (options.length > 0) {
+        const menu = document.createElement("div");
+        menu.className = "auto-menu";
+
+        options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "auto-menu-btn";
+          btn.textContent = opt.label;
+          btn.addEventListener("click", () => sendMessage(opt.text));
+          menu.appendChild(btn);
+        });
+
+        bubble.appendChild(menu);
+      }
+
+      row.appendChild(bubble);
+
+      if (sender !== "error") {
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const label = sender === "user" ? "Anda" : "Bot";
+        meta.textContent = `${label} • ${getCurrentTime()}`;
+        row.appendChild(meta);
+      }
+
+      chatArea.appendChild(row);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function renderQuickButtons() {
+      quickList.innerHTML = "";
+      QUICK_MESSAGES.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-btn";
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => sendMessage(item.text));
+        quickList.appendChild(btn);
+      });
+    }
+
+    async function sendMessage(text) {
+      const cleanText = text.trim();
+      if (!cleanText || isSending) return;
+
+      addMessage(cleanText, "user");
+      setControlsDisabled(true);
+
+      try {
+        const url = `${API_URL}?key=${encodeURIComponent(API_KEY)}&input=${encodeURIComponent(cleanText)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!res.ok) {
+          addMessage(`Gagal (${res.status}): ${data.message || "Terjadi kesalahan."}`, "error");
+        } else {
+          addMessage(data.response, "bot");
+        }
+      } catch (err) {
+        addMessage("Tidak dapat terhubung ke server PHP lokal.", "error");
+      } finally {
+        setControlsDisabled(false);
+        userInput.focus();
+      }
+    }
+
+    function initChat() {
+      chatArea.innerHTML = "";
+      addMessage(
+        "Halo, silakan ketik pesan atau pilih topik otomatis di bawah ini:",
+        "bot",
+        WELCOME_OPTIONS
+      );
+    }
+
+    clearBtn.addEventListener("click", initChat);
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = userInput.value;
+      userInput.value = "";
+      sendMessage(text);
+    });
+
+    renderQuickButtons();
+    initChat();
+  </script>
+</body>
+</html>

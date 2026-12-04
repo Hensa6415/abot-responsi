@@ -14,10 +14,12 @@ class ChatPage extends StatefulWidget {
     super.key,
     this.isDarkMode = false,
     this.onToggleTheme,
+    this.messageSender,
   });
 
   final bool isDarkMode;
   final VoidCallback? onToggleTheme;
+  final Future<String> Function(String text)? messageSender;
 
   @override
   State<ChatPage> createState() => _ChatPageState();
@@ -72,13 +74,8 @@ class _ChatPageState extends State<ChatPage> {
     await _saveCurrentSession();
     _scrollToBottom();
 
-    final api = ChatApiService(
-      apiUrl: AppConfig.apiUrl(defaultTargetPlatform),
-      apiKey: AppConfig.apiKey,
-    );
-
     try {
-      final reply = await api.sendMessage(text);
+      final reply = await _getReply(text);
       if (!mounted) return;
 
       setState(() {
@@ -103,6 +100,67 @@ class _ChatPageState extends State<ChatPage> {
     }
 
     _scrollToBottom();
+  }
+
+  Future<String> _getReply(String text) {
+    final messageSender = widget.messageSender;
+    if (messageSender != null) return messageSender(text);
+
+    final api = ChatApiService(
+      apiUrl: AppConfig.apiUrl(defaultTargetPlatform),
+      apiKey: AppConfig.apiKey,
+    );
+    return api.sendMessage(text);
+  }
+
+  Future<void> _editMessage(int index) async {
+    if (_isSending || index < 0 || index >= _messages.length) return;
+    final message = _messages[index];
+    if (!message.isUser) return;
+
+    final editedText = await showDialog<String>(
+      context: context,
+      builder: (_) => _EditMessageDialog(initialText: message.text),
+    );
+
+    if (!mounted || editedText == null || editedText.isEmpty) return;
+    if (index >= _messages.length || !_messages[index].isUser) return;
+    if (editedText == _messages[index].text) return;
+
+    setState(() {
+      _messages[index] = ChatMessage(text: editedText, isUser: true);
+      if (index + 1 < _messages.length && !_messages[index + 1].isUser) {
+        _messages.removeAt(index + 1);
+      }
+      _isSending = true;
+    });
+    await _saveCurrentSession();
+
+    try {
+      final reply = await _getReply(editedText);
+      if (!mounted) return;
+
+      setState(() {
+        _messages.insert(index + 1, ChatMessage(text: reply, isUser: false));
+        _isSending = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+
+      setState(() {
+        _messages.insert(
+          index + 1,
+          const ChatMessage(
+            text:
+                'Tidak dapat terhubung ke server PHP. Pastikan server PHP aktif dan berjalan pada port 3000.',
+            isUser: false,
+          ),
+        );
+        _isSending = false;
+      });
+    }
+
+    await _saveCurrentSession();
   }
 
   void _scrollToBottom() {
@@ -388,7 +446,12 @@ class _ChatPageState extends State<ChatPage> {
               controller: _scrollController,
               padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
               itemCount: _messages.length,
-              itemBuilder: (_, index) => ChatBubble(message: _messages[index]),
+              itemBuilder: (_, index) => ChatBubble(
+                message: _messages[index],
+                onEdit: !_isSending && _messages[index].isUser
+                    ? () => _editMessage(index)
+                    : null,
+              ),
             ),
           ),
           if (_isSending)
@@ -462,6 +525,62 @@ class _ChatPageState extends State<ChatPage> {
             ),
         ],
       ),
+    );
+  }
+}
+
+class _EditMessageDialog extends StatefulWidget {
+  const _EditMessageDialog({required this.initialText});
+
+  final String initialText;
+
+  @override
+  State<_EditMessageDialog> createState() => _EditMessageDialogState();
+}
+
+class _EditMessageDialogState extends State<_EditMessageDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialText);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Edit pesan'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        textInputAction: TextInputAction.done,
+        onChanged: (_) => setState(() {}),
+        onSubmitted: (value) {
+          if (value.trim().isNotEmpty) {
+            Navigator.pop(context, value.trim());
+          }
+        },
+        decoration: const InputDecoration(hintText: 'Tulis pesan baru'),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Batal'),
+        ),
+        FilledButton(
+          onPressed: _controller.text.trim().isEmpty
+              ? null
+              : () => Navigator.pop(context, _controller.text.trim()),
+          child: const Text('Simpan'),
+        ),
+      ],
     );
   }
 }

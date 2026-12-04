@@ -1,11 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../models/chat_message.dart';
 
 class ChatBubble extends StatelessWidget {
-  const ChatBubble({super.key, required this.message});
+  const ChatBubble({super.key, required this.message, this.onEdit});
 
   final ChatMessage message;
+  final VoidCallback? onEdit;
+
+  Future<void> _copyMessage(BuildContext context) async {
+    await Clipboard.setData(ClipboardData(text: message.text));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message.isUser ? 'Pesan disalin' : 'Jawaban disalin'),
+        ),
+      );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +30,7 @@ class ChatBubble extends StatelessWidget {
     final background = message.isUser
         ? const Color(0xFF6C63FF)
         : colors.surfaceContainerHigh;
-    final textColor = message.isUser
-        ? Colors.white
-        : colors.onSurface;
+    final textColor = message.isUser ? Colors.white : colors.onSurface;
 
     return Align(
       alignment: alignment,
@@ -46,9 +58,56 @@ class ChatBubble extends StatelessWidget {
                   ),
                 ],
         ),
-        child: Text(
-          message.text,
-          style: TextStyle(color: textColor, height: 1.35),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              message.text,
+              style: TextStyle(color: textColor, height: 1.35),
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: message.isUser ? 'Salin pesan' : 'Salin jawaban',
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minWidth: 32,
+                      minHeight: 32,
+                    ),
+                    icon: Icon(
+                      Icons.copy_rounded,
+                      size: 16,
+                      color: message.isUser
+                          ? Colors.white70
+                          : colors.onSurfaceVariant,
+                    ),
+                    onPressed: () => _copyMessage(context),
+                  ),
+                  if (message.isUser && onEdit != null)
+                    IconButton(
+                      tooltip: 'Edit pesan',
+                      visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(
+                        minWidth: 32,
+                        minHeight: 32,
+                      ),
+                      icon: const Icon(
+                        Icons.edit_rounded,
+                        size: 16,
+                        color: Colors.white70,
+                      ),
+                      onPressed: onEdit,
+                    ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

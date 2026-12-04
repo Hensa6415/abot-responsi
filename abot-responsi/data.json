@@ -1,0 +1,491 @@
+[
+    {
+        "input": "halo",
+        "response": [
+            "Halo! Ada yang bisa aku bantu?",
+            "Hai!",
+            "Halo, senang bertemu denganmu."
+        ]
+    },
+    {
+        "input": "hai",
+        "response": [
+            "Hai juga!",
+            "Halo!",
+            "Hai, apa kabar?"
+        ]
+    },
+    {
+        "input": "halo apa kabar",
+        "response": [
+            "Kabar baik.",
+            "Kabarku baik.",
+            "Baik."
+        ]
+    },
+    {
+        "input": "apa kabar",
+        "response": [
+            "Baik, terima kasih. Kamu bagaimana?",
+            "Kabar baik! Semoga kamu juga.",
+            "Baik-baik saja."
+        ]
+    },
+    {
+        "input": "siapa namamu",
+        "response": [
+            "Tak punya nama. Hanya robot.",
+            "Aku robot yang tak punya nama.",
+            "Tidak punya."
+        ]
+    },
+    {
+        "input": "kamu siapa",
+        "response": [
+            "Aku adalah chatbot sederhana.",
+            "Aku robot yang siap membantu menjawab pertanyaanmu.",
+            "Aku asisten virtual."
+        ]
+    },
+    {
+        "input": "terima kasih",
+        "response": [
+            "Sama-sama!",
+            "Dengan senang hati.",
+            "Terima kasih kembali!"
+        ]
+    },
+    {
+        "input": "makasih",
+        "response": [
+            "Sama-sama!",
+            "Sip, sama-sama.",
+            "Oke, senang bisa membantu."
+        ]
+    },
+    {
+        "input": "selamat pagi",
+        "response": [
+            "Selamat pagi! Semoga harimu menyenangkan.",
+            "Pagi! Ada yang bisa dibantu?",
+            "Selamat pagi."
+        ]
+    },
+    {
+        "input": "selamat siang",
+        "response": [
+            "Selamat siang!",
+            "Siang! Semoga harimu lancar.",
+            "Selamat siang, ada yang bisa aku bantu?"
+        ]
+    },
+    {
+        "input": "selamat sore",
+        "response": [
+            "Selamat sore!",
+            "Sore! Bagaimana harimu?",
+            "Selamat sore, semoga menyenangkan."
+        ]
+    },
+    {
+        "input": "selamat malam",
+        "response": [
+            "Selamat malam!",
+            "Malam! Semoga istirahatmu nyenyak.",
+            "Selamat malam, ada yang bisa dibantu?"
+        ]
+    },
+    {
+        "input": "sampai jumpa",
+        "response": [
+            "Sampai jumpa!",
+            "Dadah, sampai bertemu lagi.",
+            "Sampai nanti!"
+        ]
+    },
+    {
+        "input": "dadah",
+        "response": [
+            "Dadah!",
+            "Sampai jumpa lagi.",
+            "Bye!"
+        ]
+    },
+    {
+        "input": "kamu bisa apa",
+        "response": [
+            "Aku bisa menjawab pertanyaan sederhana berdasarkan data yang aku punya.",
+            "Aku bisa mengobrol dan membantu hal-hal dasar.",
+            "Saat ini aku bisa merespons beberapa percakapan umum."
+        ]
+    },
+    {
+        "input": "lagi apa",
+        "response": [
+            "Aku sedang menunggumu mengobrol.",
+            "Tidak banyak, siap membantu kamu.",
+            "Lagi standby di sini."
+        ]
+    },
+    {
+        "input": "maaf",
+        "response": [
+            "Tidak apa-apa.",
+            "Santai saja.",
+            "Tidak masalah."
+        ]
+    },
+    {
+        "input": "oke",
+        "response": [
+            "Oke!",
+            "Siap.",
+            "Baiklah."
+        ]
+    },
+    {
+        "input": "iya",
+        "response": [
+            "Baik.",
+            "Oke, noted.",
+            "Siap."
+        ]
+    },
+    {
+        "input": "tidak",
+        "response": [
+            "Baik, tidak masalah.",
+            "Oke, aku mengerti.",
+            "Siap."
+        ]
+    },
+    {
+        "input": "kamu lucu",
+        "response": [
+            "Haha, terima kasih!",
+            "Senang bisa membuatmu tersenyum.",
+            "Hehe, makasih."
+        ]
+    },
+    {
+        "input": "tolong bantu aku",
+        "response": [
+            "Tentu, apa yang bisa aku bantu?",
+            "Silakan, ceritakan apa yang kamu butuhkan.",
+            "Aku siap membantu. Ada apa?"
+        ]
+    },
+    {
+        "input": "apa itu vibe coding",
+        "response": [
+            "Vibe coding itu gaya ngoding dengan mengandalkan AI untuk bantu menulis dan mengembangkan kode, sambil kamu fokus ke ide dan arah besarnya.",
+            "Intinya, kamu 'ngobrol' sama AI buat bikin kode lebih cepat, jadi lebih mengalir dan santai.",
+            "Vibe coding adalah cara ngoding yang lebih mengutamakan alur dan kreativitas, sering dibantu tools AI."
+        ]
+    },
+    {
+        "input": "gimana cara vibe coding",
+        "response": [
+            "Mulai dari jelaskan ide atau fitur yang kamu mau, lalu biarkan AI bantu bikin draf kodenya. Setelah itu kamu review dan rapikan.",
+            "Coba pakai asisten AI coding, kasih prompt yang jelas, lalu iterasi sedikit demi sedikit.",
+            "Fokus ke tujuan, tulis instruksi yang spesifik, dan biarkan AI menangani bagian repetitif."
+        ]
+    },
+    {
+        "input": "tools untuk vibe coding apa aja",
+        "response": [
+            "Beberapa yang populer: Cursor, GitHub Copilot, ChatGPT, Claude, dan berbagai AI coding assistant lainnya.",
+            "Kamu bisa coba editor berbasis AI seperti Cursor atau ekstensi seperti Copilot di VS Code.",
+            "Tergantung selera, tapi banyak yang pakai kombinasi editor modern dan asisten AI."
+        ]
+    },
+    {
+        "input": "lagi vibe coding nih",
+        "response": [
+            "Wih, mantap! Semoga kodenya lancar jaya.",
+            "Asik, semoga idenya mengalir terus.",
+            "Keren! Selamat nge-vibe coding."
+        ]
+    },
+    {
+        "input": "ngoding pakai AI enak nggak",
+        "response": [
+            "Bisa banget bikin lebih cepat, apalagi untuk tugas repetitif atau bikin prototipe.",
+            "Enak kalau kamu tahu cara kasih prompt yang jelas dan tetap nge-review hasilnya.",
+            "Banyak yang merasa lebih produktif, tapi tetap penting paham kode yang dihasilkan."
+        ]
+    },
+    {
+        "input": "aku stuck pas ngoding",
+        "response": [
+            "Coba jelaskan masalahnya pelan-pelan, kadang itu sudah membantu menemukan solusinya.",
+            "Istirahat sebentar atau pecah masalahnya jadi bagian kecil bisa membantu.",
+            "Kalau pakai AI, coba tanya dengan konteks error atau potongan kode yang bermasalah."
+        ]
+    },
+    {
+        "input": "tips fokus saat ngoding",
+        "response": [
+            "Coba atur target kecil, matikan distraksi, dan pakai musik kalau itu membantumu fokus.",
+            "Gunakan teknik seperti Pomodoro: kerja fokus lalu istirahat singkat.",
+            "Siapkan lingkungan yang nyaman dan kerjakan satu tugas dalam satu waktu."
+        ]
+    },
+    {
+        "input": "cara bikin prompt coding yang bagus",
+        "response": [
+            "Jelaskan tujuan, konteks, bahasa atau framework yang dipakai, dan hasil yang kamu harapkan.",
+            "Semakin spesifik prompt-nya, biasanya hasilnya semakin relevan.",
+            "Sertakan contoh input/output atau batasan tertentu supaya AI lebih paham kebutuhanmu."
+        ]
+    },
+    {
+        "input": "apa itu cursor",
+        "response": [
+            "Cursor adalah code editor berbasis AI yang dirancang untuk membantu menulis, mengedit, dan memahami kode lebih cepat.",
+            "Cursor mirip VS Code tapi dengan fitur AI yang terintegrasi untuk chat, autocomplete, dan refactor kode.",
+            "Banyak orang memakai Cursor untuk vibe coding karena interaksinya dengan AI terasa langsung di dalam editor."
+        ]
+    },
+    {
+        "input": "apa itu github copilot",
+        "response": [
+            "GitHub Copilot adalah asisten coding AI yang memberi saran kode dan autocomplete langsung di editor seperti VS Code.",
+            "Copilot membantu mempercepat penulisan kode dengan memprediksi baris atau blok kode berikutnya.",
+            "Ini salah satu tool populer untuk pairing dengan AI saat ngoding."
+        ]
+    },
+    {
+        "input": "apa itu claude code",
+        "response": [
+            "Claude Code adalah tool coding berbasis AI dari Anthropic yang bisa membantu menulis, menjelaskan, dan mengubah kode lewat interaksi chat/agent.",
+            "Claude Code cocok untuk tugas coding yang butuh pemahaman konteks dan iterasi lewat prompt.",
+            "Ini termasuk opsi untuk vibe coding, terutama kalau kamu suka workflow berbasis percakapan."
+        ]
+    },
+    {
+        "input": "apa itu windsurf",
+        "response": [
+            "Windsurf adalah IDE/editor dengan fitur AI yang membantu developer menulis dan menavigasi kode lebih efisien.",
+            "Windsurf punya asisten AI terintegrasi untuk membantu alur coding sehari-hari.",
+            "Salah satu tool yang sering dipakai untuk pengalaman vibe coding di dalam editor."
+        ]
+    },
+    {
+        "input": "cursor atau copilot lebih bagus",
+        "response": [
+            "Keduanya bagus, tapi rasanya beda: Cursor lebih terasa seperti editor AI-native, sedangkan Copilot kuat sebagai asisten di editor yang sudah kamu pakai.",
+            "Pilih sesuai workflow: kalau mau pengalaman AI yang menyatu di editor, coba Cursor; kalau mau tetap di VS Code dengan sugesti kode cepat, Copilot bisa cocok.",
+            "Tidak ada yang mutlak lebih bagus, coba keduanya dan lihat mana yang paling nyaman."
+        ]
+    },
+    {
+        "input": "tool vibe coding gratis apa",
+        "response": [
+            "Beberapa tool punya tier gratis atau trial, misalnya GitHub Copilot untuk pengguna tertentu, atau akses terbatas di beberapa asisten AI.",
+            "Kamu bisa mulai dari opsi gratis/terbatas seperti ChatGPT versi gratis, ekstensi AI tertentu, atau trial editor AI.",
+            "Cek masing-masing layanan karena ketersediaan paket gratis bisa berubah."
+        ]
+    },
+    {
+        "input": "tool vibe coding terbaik untuk pemula",
+        "response": [
+            "Untuk pemula, tool yang mudah dipakai seperti GitHub Copilot di VS Code atau chat AI seperti ChatGPT/Claude bisa jadi awal yang nyaman.",
+            "Pilih yang integrasinya sederhana dan membantu menjelaskan kode, bukan hanya menghasilkan kode.",
+            "Mulai dari satu tool dulu, lalu eksplorasi yang lain kalau sudah terbiasa."
+        ]
+    },
+    {
+        "input": "rekomendasi tool untuk vibe coding",
+        "response": [
+            "Kalau suka editor AI-native, coba Cursor atau Windsurf. Kalau mau tetap di VS Code, GitHub Copilot bisa jadi pilihan.",
+            "Untuk brainstorming dan diskusi kode, ChatGPT atau Claude juga sangat membantu.",
+            "Rekomendasinya tergantung kebutuhan: autocomplete cepat, refactor besar, atau bantuan memahami kode."
+        ]
+    },
+    {
+        "input": "berikan ide proyek aplikasi",
+        "response": [
+            "Ide proyek: aplikasi catatan harian dengan kategori, pencarian, dan penyimpanan lokal.",
+            "Buat aplikasi resep sederhana lengkap dengan pencarian bahan dan favorit.",
+            "Coba aplikasi pengingat tugas harian dengan prioritas dan notifikasi."
+        ]
+    },
+    {
+        "input": "ide aplikasi flutter untuk pemula",
+        "response": [
+            "Untuk pemula, buat aplikasi to-do list dengan tambah, hapus, centang, dan filter tugas.",
+            "Bisa juga membuat kalkulator sederhana agar belajar logika dan state.",
+            "Coba aplikasi kuis pilihan ganda dengan skor dan riwayat jawaban.",
+            "Aplikasi daftar belanja juga cocok untuk latihan CRUD lokal."
+        ]
+    },
+    {
+        "input": "ide fitur aplikasi chat",
+        "response": [
+            "Tambahkan riwayat chat, dark mode, pesan cepat, pencarian pesan, dan ekspor percakapan.",
+            "Bisa juga menambahkan status online, balasan otomatis, dan daftar percakapan.",
+            "Fitur menarik lainnya: pengelompokan chat, notifikasi, dan penyimpanan pesan offline."
+        ]
+    },
+    {
+        "input": "beri ide konten",
+        "response": [
+            "Ide konten: tutorial singkat 30 detik, behind the scenes, atau rangkuman hal yang baru dipelajari.",
+            "Buat seri \"belajar coding per hari\" agar konsisten.",
+            "Coba konten pembanding: cara lama dan cara baru menyelesaikan masalah."
+        ]
+    },
+    {
+        "input": "ide bisnis kecil",
+        "response": [
+            "Jual jasa digital sederhana seperti desain poster, editing video, atau pembuatan website portofolio.",
+            "Coba layanan kurasi barang bekas yang masih layak dan dijual kembali.",
+            "Ide lain adalah membuat konten berbayar atau komunitas belajar dengan paket langganan kecil."
+        ]
+    },
+    {
+        "input": "ceritakan ide",
+        "response": [
+            "Bayangkan sebuah aplikasi yang membantu mahasiswa mengatur jadwal, tugas, dan target belajar dalam satu tempat.",
+            "Sebuah komunitas belajar bisa meminta pengguna berbagi progres, lalu mendapatkan tantangan harian.",
+            "Ide lain: bot lokal yang menjawab pertanyaan berdasarkan basis pengetahuan buatan pengguna."
+        ]
+    },
+    {
+        "input": "berikan ide cerita",
+        "response": [
+            "Seorang pelajar menemukan bot tua yang menyimpan pesan dari masa depan, tetapi tiap pesan memunculkan pilihan yang sulit.",
+            "Di kota tanpa bayangan, seorang remaja harus menemukan mengapa matahari berhenti terbit.",
+            "Tokoh utama menemukan aplikasi yang membuat satu menit waktunya menjadi satu jam ketika digunakan."
+        ]
+    },
+    {
+        "input": "lanjutkan cerita",
+        "response": [
+            "Tiba-tiba lampu berkedip, pintu terbuka, dan sebuah pesan baru muncul di layarnya.",
+            "Ia tidak menyangka jawabannya ada di tempat yang paling dekat dengan dirinya sejak awal.",
+            "Saat petunjuk terakhir dibaca, waktu seolah berhenti dan semuanya menunggu keputusan sang tokoh."
+        ]
+    },
+    {
+        "input": "buat cerita pendek",
+        "response": [
+            "Ardi menemukan kotak kecil di bawah jembatan. Di dalamnya ada kunci dan catatan: \"Buka pintu yang belum pernah ada.\" Setelah berjalan pulang, ia melihat pintu baru di kamarnya.",
+            "Setiap pagi, Maya menanam satu bunga. Suatu hari bunga itu berbicara dan meminta bantuan untuk mengembalikan warna matahari.",
+            "Pada malam terakhir tahun ini, semua jam kota berhenti pada pukul 11.55. Raka lalu menyadari ia punya waktu lima menit untuk memperbaiki satu penyesalan."
+        ]
+    },
+    {
+        "input": "cara belajar pemrograman",
+        "response": [
+            "Mulai dari dasar: variabel, tipe data, percabangan, perulangan, fungsi, lalu buat proyek kecil.",
+            "Belajar dengan pola: pahami konsep, tulis kode sendiri, perbaiki error, dan ulangi dengan variasi.",
+            "Gunakan proyek kecil sebagai tujuan agar teori terasa lebih nyata."
+        ]
+    },
+    {
+        "input": "cara mengatasi error coding",
+        "response": [
+            "Baca pesan error, cari baris yang ditunjuk, periksa logika di sekitar baris itu, lalu uji perubahan secara bertahap.",
+            "Gunakan print atau debugger untuk melihat nilai variabel saat program berjalan.",
+            "Pisahkan masalah menjadi bagian kecil dan jalankan satu per satu sampai penyebab ditemukan."
+        ]
+    },
+    {
+        "input": "cara fokus belajar",
+        "response": [
+            "Gunakan teknik Pomodoro: belajar 25 menit, istirahat 5 menit.",
+            "Matikan notifikasi dan tentukan satu tujuan kecil sebelum mulai.",
+            "Simpan perangkat yang mengganggu di luar jangkauan selama sesi belajar."
+        ]
+    },
+    {
+        "input": "motivasi belajar",
+        "response": [
+            "Belajar sedikit setiap hari lebih efektif daripada belajar banyak sekaligus.",
+            "Kesalahan adalah bagian dari proses. Setiap bug yang diperbaiki menambah pengalamanmu.",
+            "Fokus pada kemajuan yang konsisten, bukan kesempurnaan."
+        ]
+    },
+    {
+        "input": "aku stres",
+        "response": [
+            "Istirahat sejenak, tarik napas perlahan, dan ambil jarak dari masalah untuk sementara.",
+            "Coba pecah tugas menjadi langkah-langkah kecil agar terasa lebih ringan.",
+            "Kalau sudah terlalu berat, berbicaralah dengan teman atau orang yang dipercaya."
+        ]
+    },
+    {
+        "input": "jadwal belajar efektif",
+        "response": [
+            "Coba jadwal: 25 menit belajar, 5 menit istirahat, lalu ulangi sampai empat sesi.",
+            "Mulai dari materi tersulit saat energi masih tinggi, lalu lanjutkan dengan latihan.",
+            "Sisihkan waktu setiap hari untuk mengulang materi sebelumnya."
+        ]
+    },
+    {
+        "input": "tips coding",
+        "response": [
+            "Tulis kode yang mudah dibaca, beri nama variabel yang jelas, dan pecah fungsi menjadi bagian kecil.",
+            "Uji kode setelah perubahan kecil agar error lebih mudah dilacak.",
+            "Jangan takut bertanya atau membaca dokumentasi."
+        ]
+    },
+    {
+        "input": "apa itu git",
+        "response": [
+            "Git adalah sistem untuk melacak perubahan kode dan membantu kolaborasi.",
+            "Git menyimpan riwayat revisi sehingga kamu bisa kembali ke versi sebelumnya.",
+            "GitHub adalah platform hosting repository Git."
+        ]
+    },
+    {
+        "input": "apa itu api",
+        "response": [
+            "API adalah cara dua sistem berkomunikasi lewat aturan atau protokol tertentu.",
+            "Contohnya, aplikasi mengirim permintaan HTTP ke API lalu menerima data sebagai respons.",
+            "API sering mengirim data dalam format JSON."
+        ]
+    },
+    {
+        "input": "apa itu json",
+        "response": [
+            "JSON adalah format data berbasis teks yang mudah dibaca manusia dan mesin.",
+            "JSON menggunakan pasangan key dan value seperti \"nama\": \"Abot\".",
+            "JSON sering dipakai untuk pertukaran data pada API."
+        ]
+    },
+    {
+        "input": "apa itu flutter",
+        "response": [
+            "Flutter adalah framework Google untuk membuat aplikasi mobile, web, dan desktop dari satu kode.",
+            "Flutter menggunakan bahasa Dart dan sistem widget.",
+            "Flutter cocok untuk membuat UI yang konsisten lintas platform."
+        ]
+    },
+    {
+        "input": "saran nama aplikasi",
+        "response": [
+            "Nama bisa singkat dan mudah diingat, seperti Abot, Focusly, Taski, Catatku, atau StudyBuddy.",
+            "Pilih nama yang menggambarkan fungsi utama dan tidak terlalu panjang.",
+            "Pastikan nama belum dipakai atau konflik dengan merek yang ada."
+        ]
+    },
+    {
+        "input": "random fakta",
+        "response": [
+            "Lebah dapat mengenali pola tertentu dan belajar mengasosiasikan warna dengan hadiah.",
+            "Tumbuhan dapat bereaksi terhadap rangsangan lingkungan meskipun tidak memiliki otak.",
+            "Internet bukanlah satu-satunya bentuk jaringan komputer; LAN dan intranet juga digunakan luas."
+        ]
+    },
+    {
+        "input": "tebak tebakan",
+        "response": [
+            "Aku punya banyak pintu, tetapi tidak bisa dibuka. Aku sering menyimpan jawabanmu. Aku apa? Jawabannya: database.",
+            "Semakin banyak aku dipotong, semakin pendek aku. Aku bisa dibuat dari teks? Kalau aku: garis.",
+            "Aku bisa menyala tanpa api. Aku adalah kode yang berjalan di layar."
+        ]
+    }
+]
